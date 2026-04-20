@@ -1184,3 +1184,118 @@ textarea:focus-visible {
   .hero-divider-dot { display: none; }
   .hero-response-badge { font-size: 0.72rem; }
 }
+
+/* ══════════════════════════════════════════════
+   IMÁGENES DE FONDO – Secciones con contexto visual
+   Todas usan overlay para mantener legibilidad.
+   URLs de Unsplash con parámetros w= y q= para
+   peso controlado (~80-120kb por imagen).
+   ══════════════════════════════════════════════ */
+
+/* ── HERO con imagen: overlay más profundo para leer el titular ── */
+.hero {
+  background-color: var(--navy);
+  background-blend-mode: multiply;
+  /* El overlay de oscuridad se refuerza con el pseudo-elemento */
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    rgba(10,22,40,0.88) 0%,
+    rgba(10,22,40,0.72) 55%,
+    rgba(10,22,40,0.55) 100%
+  );
+  z-index: 1;
+  pointer-events: none;
+}
+/* El contenido ya tiene z-index:2, el grid también debe superar el overlay */
+.hero-bg-grid { z-index: 1; }
+.hero-content { z-index: 2; }
+.hero-scroll-indicator { z-index: 2; }
+
+/* ── ABOUT con imagen de fondo muy tenue ── */
+.about--bg {
+  position: relative;
+  background-image: url('https://images.unsplash.com/photo-1581091226033-d5c48150dbaa?w=1200&q=60&auto=format&fit=crop');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed; /* parallax suave en desktop */
+}
+.about--bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  /* Overlay muy claro: la imagen es textura, no protagonista */
+  background: rgba(248,250,252,0.93);
+  pointer-events: none;
+}
+.about--bg .container { position: relative; z-index: 1; }
+
+/* ── SERVICES con imagen: overlay navy oscuro sobre herramientas CNC ── */
+.services {
+  background-color: var(--navy);
+  background-blend-mode: multiply;
+}
+.services::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(10,22,40,0.82) 0%,
+    rgba(10,22,40,0.70) 100%
+  );
+  pointer-events: none;
+}
+/* Services necesita position relative para el pseudo-elemento */
+.services { position: relative; }
+.services .container { position: relative; z-index: 1; }
+
+/* ── ADVANTAGES con imagen de soldadura: overlay intenso para texto blanco ── */
+.advantages--bg {
+  position: relative;
+  background-image: url('https://images.unsplash.com/photo-1567789884554-0b844b597180?w=1200&q=65&auto=format&fit=crop');
+  background-size: cover;
+  background-position: center 30%;
+  background-attachment: fixed;
+}
+.advantages--bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(10,22,40,0.91) 0%,
+    rgba(22,35,56,0.88) 100%
+  );
+  pointer-events: none;
+}
+.advantages--bg .container { position: relative; z-index: 1; }
+
+/* ── APPLICATIONS con imagen de piezas metálicas tenue sobre blanco ── */
+.applications--bg {
+  position: relative;
+  background-image: url('https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200&q=60&auto=format&fit=crop');
+  background-size: cover;
+  background-position: center;
+}
+.applications--bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  /* Overlay muy claro: la imagen queda como textura de fondo */
+  background: rgba(245,247,250,0.94);
+  pointer-events: none;
+}
+.applications--bg .container { position: relative; z-index: 1; }
+
+/* ── Mobile: desactivar parallax (background-attachment: fixed no funciona bien en iOS) ── */
+@media (max-width: 768px) {
+  .about--bg,
+  .advantages--bg {
+    background-attachment: scroll;
+  }
+}
